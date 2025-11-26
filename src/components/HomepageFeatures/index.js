@@ -4,42 +4,45 @@ import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    title: 'Comprehensive Learning Path',
+    image: require('@site/static/img/mcp_banner.jpg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Master MCP through 11 structured sections, from HTTP fundamentals to advanced
+        implementations. Progress from foundational concepts to production-ready patterns
+        with clear, hands-on guidance at every step.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    title: 'Hands-On Projects',
+    image: require('@site/static/img/mcp_server_client.jpg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Build real MCP servers and clients using Python SDK. Learn by doing with
+        practical examples covering Tools, Resources, Prompts, Sampling, and advanced
+        capabilities like OAuth 2.1 authentication.
       </>
     ),
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    title: 'OpenAI Integration',
+    image: require('@site/static/img/mcp_working_with_llm.jpg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Explore MCP integration with OpenAI's Agents SDK, announced in March 2025.
+        Learn how to connect AI systems to external data sources using the open
+        standard adopted by industry leaders.
       </>
     ),
   },
 ];
 
-function Feature({Svg, title, description}) {
+function Feature({image, title, description}) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
+        <img src={image} className={styles.featureSvg} alt={title} />
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>

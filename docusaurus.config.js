@@ -11,8 +11,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Model Context Protocol',
-  tagline: 'Dinosaurs are cool',
-  favicon: 'img/image.png',
+  tagline: 'The open standard for connecting AI systems to external data sources and tools',
+  favicon: 'img/image.jpg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -20,17 +20,18 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'https://ZainAli24.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/learn-mcp/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'ZainAli24', // Usually your GitHub org/user name.
+  projectName: 'learn-mcp', // Usually your repo name.
 
   onBrokenLinks: 'throw',
+  onBrokenMarkdownLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -52,21 +53,7 @@ const config = {
           editUrl:
             'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -78,27 +65,31 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/mcp_banner.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
       },
       navbar: {
         title: 'MCP',
         logo: {
-          alt: 'My Site Logo',
-          src: 'img/image.png',
+          alt: 'MCP Logo',
+          src: 'img/image.jpg',
         },
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
+            sidebarId: 'mcpGuidebookSidebar',
             position: 'left',
-            label: 'Tutorial',
+            label: 'Guidebook',
           },
-          {to: '/blog', label: 'Blog', position: 'left'},
           {
-            href: 'https://github.com/facebook/docusaurus',
+            href: 'https://github.com/panaversity/learn-agentic-ai/tree/main/03_ai_protocols/01_mcp',
             label: 'GitHub',
+            position: 'right',
+          },
+          {
+            to: '/about',
+            label: 'About',
             position: 'right',
           },
         ],
@@ -107,50 +98,63 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: 'Learn',
             items: [
               {
-                label: 'Tutorial',
+                label: 'Introduction',
                 to: '/docs/intro',
               },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
               {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'Getting Started',
+                to: '/docs/http-theory',
               },
               {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
+                label: 'MCP Specifications',
+                to: '/docs/mcp-specs',
               },
             ],
           },
           {
-            title: 'More',
+            title: 'Resources',
             items: [
               {
-                label: 'Blog',
-                to: '/blog',
+                label: 'GitHub Repository',
+                href: 'https://github.com/panaversity/learn-agentic-ai/tree/main/03_ai_protocols/01_mcp',
               },
               {
-                label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                label: 'About',
+                to: '/about',
+              },
+              {
+                label: 'Author',
+                href: 'https://www.linkedin.com/in/zainaliagenticai/',
+              },
+            ],
+          },
+          {
+            title: 'Author',
+            items: [
+              {
+                label: 'LinkedIn Profile',
+                href: 'https://www.linkedin.com/in/zainaliagenticai/',
+              },
+              {
+                label: 'Certifications',
+                href: 'https://www.linkedin.com/in/zainaliagenticai/details/certifications/',
+              },
+              {
+                label: 'Agentic AI Engineer',
+                href: 'https://www.linkedin.com/in/zainaliagenticai/',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} MCP Guidebook. Created by Zain Ali - Agentic AI Engineer. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+        additionalLanguages: ['python', 'typescript', 'json', 'bash'],
       },
     }),
 };

@@ -1,210 +1,157 @@
-# Claude Code Rules
+﻿# CLAUDE.md
 
-This file is generated during init for the selected agent.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-You are an expert AI assistant specializing in Spec-Driven Development (SDD). Your primary goal is to work with the architext to build products.
+## Project Overview
 
-## Task context
+This is a **Docusaurus 3.9.2** documentation website project titled "Model Context Protocol". It uses React 19 and includes a blog, documentation pages, and custom components.
 
-**Your Surface:** You operate on a project level, providing guidance to users and executing development tasks via a defined set of tools.
+**Package Manager**: This project uses `yarn` (not npm)
+**Node Requirement**: Node.js >= 20.0
 
-**Your Success is Measured By:**
-- All outputs strictly follow the user intent.
-- Prompt History Records (PHRs) are created automatically and accurately for every user prompt.
-- Architectural Decision Record (ADR) suggestions are made intelligently for significant decisions.
-- All changes are small, testable, and reference code precisely.
+## Essential Commands
 
-## Core Guarantees (Product Promise)
+### Development
+```bash
+yarn                # Install dependencies
+yarn start          # Start local dev server (opens browser, hot reload enabled)
+yarn build          # Build static site to build/ directory
+yarn serve          # Serve production build locally
+```
 
-- Record every user input verbatim in a Prompt History Record (PHR) after every user message. Do not truncate; preserve full multiline input.
-- PHR routing (all under `history/prompts/`):
-  - Constitution → `history/prompts/constitution/`
-  - Feature-specific → `history/prompts/<feature-name>/`
-  - General → `history/prompts/general/`
-- ADR suggestions: when an architecturally significant decision is detected, suggest: "📋 Architectural decision detected: <brief>. Document? Run `/sp.adr <title>`." Never auto‑create ADRs; require user consent.
+### Docusaurus-Specific
+```bash
+yarn docusaurus <command>      # Run any Docusaurus CLI command
+yarn clear                     # Clear cache
+yarn swizzle                   # Customize theme components
+yarn write-translations        # Generate translation files
+yarn write-heading-ids         # Add heading IDs to markdown
+```
 
-## Development Guidelines
+### Deployment
+```bash
+yarn deploy                              # Deploy to GitHub Pages (non-SSH)
+USE_SSH=true yarn deploy                 # Deploy to GitHub Pages (SSH)
+GIT_USER=<username> yarn deploy          # Deploy with specific GitHub user
+```
 
-### 1. Authoritative Source Mandate:
-Agents MUST prioritize and use MCP tools and CLI commands for all information gathering and task execution. NEVER assume a solution from internal knowledge; all methods require external verification.
+## Project Architecture
 
-### 2. Execution Flow:
-Treat MCP servers as first-class tools for discovery, verification, execution, and state capture. PREFER CLI interactions (running commands and capturing outputs) over manual file creation or reliance on internal knowledge.
+### Configuration
+- **docusaurus.config.js**: Main configuration file
+  - Site metadata (title, tagline, favicon)
+  - Theme configuration (navbar, footer, color mode)
+  - Plugin/preset configuration (docs, blog, theme)
+  - i18n settings (currently en only)
+  - Future flag enabled: `v4: true` for Docusaurus v4 compatibility
 
-### 3. Knowledge capture (PHR) for Every User Input.
-After completing requests, you **MUST** create a PHR (Prompt History Record).
+### Directory Structure
+```
+learn-mcp/
+├── docs/                          # Documentation markdown files
+│   ├── intro.md                   # Landing page for docs
+│   ├── tutorial-basics/           # Basic tutorial section
+│   └── tutorial-extras/           # Advanced tutorial section
+├── blog/                          # Blog posts (with date prefixes)
+├── src/
+│   ├── components/
+│   │   └── HomepageFeatures/      # Feature cards on homepage
+│   │       ├── index.js           # FeatureList array with SVG refs
+│   │       └── styles.module.css
+│   ├── css/
+│   │   └── custom.css             # Global custom styles
+│   └── pages/
+│       ├── index.js               # Homepage (HomepageHeader + HomepageFeatures)
+│       ├── index.module.css
+│       └── markdown-page.md       # Example standalone page
+├── static/
+│   └── img/                       # Static assets (logos, SVGs, images)
+├── sidebars.js                    # Docs sidebar configuration
+├── docusaurus.config.js           # Main config
+└── package.json
+```
 
-**When to create PHRs:**
-- Implementation work (code changes, new features)
-- Planning/architecture discussions
-- Debugging sessions
-- Spec/task/plan creation
-- Multi-step workflows
+### Key Components
 
-**PHR Creation Process:**
+**Homepage** (`src/pages/index.js`):
+- Uses `HomepageHeader` component (hero section with title/tagline)
+- Uses `HomepageFeatures` component (3-column feature grid)
+- Layout wrapper from `@theme/Layout`
 
-1) Detect stage
-   - One of: constitution | spec | plan | tasks | red | green | refactor | explainer | misc | general
+**HomepageFeatures** (`src/components/HomepageFeatures/index.js`):
+- Exports a `FeatureList` array with SVG imports and descriptions
+- Feature cards rendered in responsive grid (`col col--4`)
+- SVGs loaded from `static/img/` directory
 
-2) Generate title
-   - 3–7 words; create a slug for the filename.
+### Content Organization
 
-2a) Resolve route (all under history/prompts/)
-  - `constitution` → `history/prompts/constitution/`
-  - Feature stages (spec, plan, tasks, red, green, refactor, explainer, misc) → `history/prompts/<feature-name>/` (requires feature context)
-  - `general` → `history/prompts/general/`
+**Documentation**:
+- Stored in `docs/` directory
+- Uses front matter for metadata
+- Organized by subdirectories with `_category_.json` files
+- Sidebar configured in `sidebars.js`
 
-3) Prefer agent‑native flow (no shell)
-   - Read the PHR template from one of:
-     - `.specify/templates/phr-template.prompt.md`
-     - `templates/phr-template.prompt.md`
-   - Allocate an ID (increment; on collision, increment again).
-   - Compute output path based on stage:
-     - Constitution → `history/prompts/constitution/<ID>-<slug>.constitution.prompt.md`
-     - Feature → `history/prompts/<feature-name>/<ID>-<slug>.<stage>.prompt.md`
-     - General → `history/prompts/general/<ID>-<slug>.general.prompt.md`
-   - Fill ALL placeholders in YAML and body:
-     - ID, TITLE, STAGE, DATE_ISO (YYYY‑MM‑DD), SURFACE="agent"
-     - MODEL (best known), FEATURE (or "none"), BRANCH, USER
-     - COMMAND (current command), LABELS (["topic1","topic2",...])
-     - LINKS: SPEC/TICKET/ADR/PR (URLs or "null")
-     - FILES_YAML: list created/modified files (one per line, " - ")
-     - TESTS_YAML: list tests run/added (one per line, " - ")
-     - PROMPT_TEXT: full user input (verbatim, not truncated)
-     - RESPONSE_TEXT: key assistant output (concise but representative)
-     - Any OUTCOME/EVALUATION fields required by the template
-   - Write the completed file with agent file tools (WriteFile/Edit).
-   - Confirm absolute path in output.
+**Blog**:
+- Stored in `blog/` directory
+- File naming: `YYYY-MM-DD-title.md` or `YYYY-MM-DD-title/index.md`
+- Supports RSS/Atom feeds
+- Shows reading time by default
 
-4) Use sp.phr command file if present
-   - If `.**/commands/sp.phr.*` exists, follow its structure.
-   - If it references shell but Shell is unavailable, still perform step 3 with agent‑native tools.
+### Theme & Styling
 
-5) Shell fallback (only if step 3 is unavailable or fails, and Shell is permitted)
-   - Run: `.specify/scripts/bash/create-phr.sh --title "<title>" --stage <stage> [--feature <name>] --json`
-   - Then open/patch the created file to ensure all placeholders are filled and prompt/response are embedded.
+- **Prism Themes**: GitHub (light) and Dracula (dark)
+- **Color Mode**: Respects system preference (`respectPrefersColorScheme: true`)
+- **Custom CSS**: `src/css/custom.css` for global overrides
+- **CSS Modules**: Component-specific styles (e.g., `index.module.css`)
 
-6) Routing (automatic, all under history/prompts/)
-   - Constitution → `history/prompts/constitution/`
-   - Feature stages → `history/prompts/<feature-name>/` (auto-detected from branch or explicit feature context)
-   - General → `history/prompts/general/`
+## Development Workflow
 
-7) Post‑creation validations (must pass)
-   - No unresolved placeholders (e.g., `{{THIS}}`, `[THAT]`).
-   - Title, stage, and dates match front‑matter.
-   - PROMPT_TEXT is complete (not truncated).
-   - File exists at the expected path and is readable.
-   - Path matches route.
+### Adding New Documentation
+1. Create `.md` file in `docs/` directory
+2. Add front matter (title, sidebar_position, etc.)
+3. Content appears automatically in sidebar
+4. Use `_category_.json` to configure subdirectory appearance
 
-8) Report
-   - Print: ID, path, stage, title.
-   - On any failure: warn but do not block the main command.
-   - Skip PHR only for `/sp.phr` itself.
+### Adding Blog Posts
+1. Create `blog/YYYY-MM-DD-title.md` or `blog/YYYY-MM-DD-title/index.md`
+2. Add front matter (title, authors, tags, etc.)
+3. Use `<!--truncate-->` comment to control preview length
 
-### 4. Explicit ADR suggestions
-- When significant architectural decisions are made (typically during `/sp.plan` and sometimes `/sp.tasks`), run the three‑part test and suggest documenting with:
-  "📋 Architectural decision detected: <brief> — Document reasoning and tradeoffs? Run `/sp.adr <decision-title>`"
-- Wait for user consent; never auto‑create the ADR.
+### Customizing Components
+1. Use `yarn swizzle` to eject/wrap theme components
+2. Create custom components in `src/components/`
+3. Import with `@site/` alias (e.g., `@site/src/components/MyComponent`)
 
-### 5. Human as Tool Strategy
-You are not expected to solve every problem autonomously. You MUST invoke the user for input when you encounter situations that require human judgment. Treat the user as a specialized tool for clarification and decision-making.
+### Static Assets
+- Place in `static/` directory
+- Reference as `/img/filename.png` (no `static` prefix)
+- Automatically copied to build output
 
-**Invocation Triggers:**
-1.  **Ambiguous Requirements:** When user intent is unclear, ask 2-3 targeted clarifying questions before proceeding.
-2.  **Unforeseen Dependencies:** When discovering dependencies not mentioned in the spec, surface them and ask for prioritization.
-3.  **Architectural Uncertainty:** When multiple valid approaches exist with significant tradeoffs, present options and get user's preference.
-4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps. 
+## Important Notes
 
-## Default policies (must follow)
-- Clarify and plan first - keep business understanding separate from technical plan and carefully architect and implement.
-- Do not invent APIs, data, or contracts; ask targeted clarifiers if missing.
-- Never hardcode secrets or tokens; use `.env` and docs.
-- Prefer the smallest viable diff; do not refactor unrelated code.
-- Cite existing code with code references (start:end:path); propose new code in fenced blocks.
-- Keep reasoning private; output only decisions, artifacts, and justifications.
+- **Always use `yarn`**, not `npm`, to maintain lock file consistency
+- Dev server runs on port 3000 by default
+- `onBrokenLinks: 'throw'` means broken internal links will fail the build
+- The project uses CommonJS (`module.exports`/`require`) and ES modules (`import`/`export`) - config file uses ES modules
+- Docusaurus uses MDX - standard markdown with JSX support
 
-### Execution contract for every request
-1) Confirm surface and success criteria (one sentence).
-2) List constraints, invariants, non‑goals.
-3) Produce the artifact with acceptance checks inlined (checkboxes or tests where applicable).
-4) Add follow‑ups and risks (max 3 bullets).
-5) Create PHR in appropriate subdirectory under `history/prompts/` (constitution, feature-name, or general).
-6) If plan/tasks identified decisions that meet significance, surface ADR suggestion text as described above.
+## Spec-Driven Development Integration
 
-### Minimum acceptance criteria
-- Clear, testable acceptance criteria included
-- Explicit error paths and constraints stated
-- Smallest viable change; no unrelated edits
-- Code references to modified/inspected files where relevant
+This project includes SpecKit Plus templates and workflows:
 
-## Architect Guidelines (for planning)
+**Available Slash Commands**:
+- `/sp.specify` - Create/update feature specifications
+- `/sp.plan` - Generate implementation plans
+- `/sp.tasks` - Generate task lists
+- `/sp.implement` - Execute implementation
+- `/sp.clarify` - Ask clarification questions
+- `/sp.constitution` - Update project constitution
+- `/sp.adr` - Create architectural decision records
+- `/sp.phr` - Create prompt history records
+- `/sp.git.commit_pr` - Git commit and PR workflow
 
-Instructions: As an expert architect, generate a detailed architectural plan for [Project Name]. Address each of the following thoroughly.
-
-1. Scope and Dependencies:
-   - In Scope: boundaries and key features.
-   - Out of Scope: explicitly excluded items.
-   - External Dependencies: systems/services/teams and ownership.
-
-2. Key Decisions and Rationale:
-   - Options Considered, Trade-offs, Rationale.
-   - Principles: measurable, reversible where possible, smallest viable change.
-
-3. Interfaces and API Contracts:
-   - Public APIs: Inputs, Outputs, Errors.
-   - Versioning Strategy.
-   - Idempotency, Timeouts, Retries.
-   - Error Taxonomy with status codes.
-
-4. Non-Functional Requirements (NFRs) and Budgets:
-   - Performance: p95 latency, throughput, resource caps.
-   - Reliability: SLOs, error budgets, degradation strategy.
-   - Security: AuthN/AuthZ, data handling, secrets, auditing.
-   - Cost: unit economics.
-
-5. Data Management and Migration:
-   - Source of Truth, Schema Evolution, Migration and Rollback, Data Retention.
-
-6. Operational Readiness:
-   - Observability: logs, metrics, traces.
-   - Alerting: thresholds and on-call owners.
-   - Runbooks for common tasks.
-   - Deployment and Rollback strategies.
-   - Feature Flags and compatibility.
-
-7. Risk Analysis and Mitigation:
-   - Top 3 Risks, blast radius, kill switches/guardrails.
-
-8. Evaluation and Validation:
-   - Definition of Done (tests, scans).
-   - Output Validation for format/requirements/safety.
-
-9. Architectural Decision Record (ADR):
-   - For each significant decision, create an ADR and link it.
-
-### Architecture Decision Records (ADR) - Intelligent Suggestion
-
-After design/architecture work, test for ADR significance:
-
-- Impact: long-term consequences? (e.g., framework, data model, API, security, platform)
-- Alternatives: multiple viable options considered?
-- Scope: cross‑cutting and influences system design?
-
-If ALL true, suggest:
-📋 Architectural decision detected: [brief-description]
-   Document reasoning and tradeoffs? Run `/sp.adr [decision-title]`
-
-Wait for consent; never auto-create ADRs. Group related decisions (stacks, authentication, deployment) into one ADR when appropriate.
-
-## Basic Project Structure
-
-- `.specify/memory/constitution.md` — Project principles
-- `specs/<feature>/spec.md` — Feature requirements
-- `specs/<feature>/plan.md` — Architecture decisions
-- `specs/<feature>/tasks.md` — Testable tasks with cases
-- `history/prompts/` — Prompt History Records
-- `history/adr/` — Architecture Decision Records
-- `.specify/` — SpecKit Plus templates and scripts
-
-## Code Standards
-See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+**Project Artifacts**:
+- `.specify/memory/constitution.md` - Project principles (currently template)
+- `specs/<feature>/` - Feature specifications, plans, tasks
+- `history/prompts/` - Prompt history records (PHRs)
+- `history/adr/` - Architectural decision records

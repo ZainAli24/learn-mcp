@@ -1,0 +1,8 @@
+{
+  "label": "5. Capabilities & Transport",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "Protocol capabilities and communication mechanisms"
+  }
+}

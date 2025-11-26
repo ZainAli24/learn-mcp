@@ -1,47 +1,67 @@
 ---
 sidebar_position: 1
+title: Introduction to MCP
 ---
 
-# Tutorial Intro
+# Model Context Protocol (MCP)
 
-Let's discover **Docusaurus in less than 5 minutes**.
+Welcome to the Model Context Protocol (MCP) Guidebook - your comprehensive resource for understanding and implementing the open standard for connecting AI systems to external data sources and tools.
 
-## Getting Started
+## What is MCP?
 
-Get started by **creating a new site**.
+MCP is an **open protocol that enables seamless integration between LLM applications and external data sources and tools**. The protocol functions as a standardized bridge allowing AI systems to connect with diverse external resources without requiring custom integrations for each source.
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+## Architecture Overview
 
-### What you'll need
+The system operates on a **Host → Client → Server** model:
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+- **MCP Hosts**: AI applications requiring external data access
+- **MCP Clients**: Connection managers handling security and authentication
+- **MCP Servers**: Lightweight programs exposing tools and resources
 
-## Generate a new site
+Communication occurs through **JSON-RPC 2.0**, supporting dynamic two-way interactions with built-in security controls and tool discovery capabilities.
 
-Generate a new Docusaurus site using the **classic template**.
+## Key Technical Features
 
-The classic template will automatically be added to your project after you run the command:
+- OAuth 2.1 authentication framework
+- Streamable HTTP transport
+- WebSocket/SSE support for real-time capabilities
+- Dynamic tool discovery
+- Serverless and persistent deployment options
+- Batch processing capabilities
 
-```bash
-npm init docusaurus@latest my-website classic
-```
+## OpenAI's March 2025 Adoption
 
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
+OpenAI announced MCP integration across its product suite, with the Agents SDK already shipping this functionality. This signals industry movement toward standardized AI-tool integration, potentially reducing vendor-specific solutions and improving developer efficiency.
 
-The command also installs all necessary dependencies you need to run Docusaurus.
+## Why MCP?
 
-## Start your site
+MCP distinguishes itself from REST APIs, GraphQL, and gRPC through **native AI-LLM integration focus**, making it specifically engineered for language model interactions rather than generic API purposes.
 
-Run the development server:
+## Current Ecosystem
 
-```bash
-cd my-website
-npm run start
-```
+Implementation includes:
+- Anthropic Claude Desktop
+- OpenAI's Agents SDK
+- VS Code extensions
+- Enterprise tools like GitHub and Slack connectors
 
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
+## Learning Path
 
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
+This guidebook is organized into 11 comprehensive sections:
 
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+1. **HTTP Theory** - Foundational concepts
+2. **REST APIs** - RESTful architecture principles
+3. **JSON-RPC 2.0** - The core protocol MCP uses
+4. **Fundamental Primitives** - Core MCP building blocks
+5. **Capabilities & Transport** - How MCP communicates
+6. **OpenAI Agents SDK** - Integration with OpenAI
+7. **MCP Specifications** - Detailed protocol specs
+8. **Hands-On Projects** - Practical implementation
+9. **OAuth 2.1** - Authentication and security
+10. **Extra Stateful Capabilities** - Advanced features
+11. **Extra Resources** - Additional learning materials
+
+## Get Started
+
+Begin your journey by exploring the first section on **HTTP Theory** to build a solid foundation for understanding MCP.

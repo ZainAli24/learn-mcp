@@ -1,0 +1,8 @@
+{
+  "label": "2. REST APIs",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "REST API principles and practices"
+  }
+}
